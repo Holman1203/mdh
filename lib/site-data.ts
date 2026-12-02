@@ -57,7 +57,6 @@ export const navMenu: NavEntry[] = [
       { label: "Roadmap", href: "/roadmap/" },
     ],
   },
-  { label: "Learn", href: "/learn/" },
   { label: "Partner With Us", href: "/partner/" },
   { label: "Contact", href: "/contact/" },
 ];
@@ -313,6 +312,20 @@ export const sdgs = [
 ];
 
 /* ---------------------------------- ABOUT ---------------------------------- */
+
+/** About page: who we serve (wording from the pillars' "serves" text) and links onward. */
+export const aboutAudiences = [
+  { icon: "GraduationCap", title: "Students and job-seekers", text: "Students, graduates, young job-seekers and career-changers building practical, job-ready digital skills." },
+  { icon: "Building2", title: "Freelancers and remote teams", text: "Entrepreneurs, freelancers, remote teams and small organisations that need dependable power and internet." },
+  { icon: "Rocket", title: "Early-stage founders", text: "Founders and small enterprises turning validated ideas into investable businesses." },
+  { icon: "Landmark", title: "Institutions", text: "Businesses, schools, NGOs and government offices that need dependable IT, connectivity and practical AI." },
+];
+export const aboutExplore = [
+  { icon: "Layers", title: "Our services", text: "Six integrated pillars, from workspace and training to ventures and AI.", cta: "See services", href: "/services/" },
+  { icon: "GraduationCap", title: "Learn free online", text: "Free, self-paced courses built around our pillars, starting with AI.", cta: "Browse courses", href: "/learn/" },
+  { icon: "User", title: "Leadership", text: "Meet the founder and read about our governance commitments.", cta: "Meet the team", href: "/leadership/" },
+  { icon: "Target", title: "Roadmap", text: "The five phases of our growth plan to 2030.", cta: "View roadmap", href: "/roadmap/" },
+];
 
 export const about = {
   meta: {

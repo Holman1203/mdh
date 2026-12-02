@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, GraduationCap, Menu, X } from "lucide-react";
 import { LogoFull } from "./Logo";
 import Button from "./Button";
 import ThemeToggle from "./ThemeToggle";
@@ -141,6 +141,16 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <Link
+            href="/learn/"
+            aria-current={isActive("/learn/") ? "page" : undefined}
+            className={`mr-3 hidden min-h-[44px] items-center gap-2 whitespace-nowrap rounded-card border-2 px-4 text-[15px] font-semibold transition-colors duration-200 sm:inline-flex ${
+              isActive("/learn/") ? "border-accent bg-accent/10 text-brand" : "border-brand/25 text-brand hover:border-accent hover:bg-accent/10"
+            }`}
+          >
+            <GraduationCap className="h-5 w-5" aria-hidden="true" />
+            Learn
+          </Link>
           <ThemeToggle />
           <Button href="/donate/" className="hidden !min-h-[44px] whitespace-nowrap !px-5 !py-2 !text-[15px] sm:inline-flex">
             Donate Now
@@ -233,7 +243,14 @@ export default function Header() {
               )
             )}
           </ul>
-          <Button href="/donate/" className="mt-6 w-full">
+          <Link
+            href="/learn/"
+            className="mt-6 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-card border-2 border-snow/60 font-semibold text-snow transition-colors hover:bg-snow/10"
+          >
+            <GraduationCap className="h-5 w-5" aria-hidden="true" />
+            Learn free online
+          </Link>
+          <Button href="/donate/" className="mt-3 w-full">
             Donate Now
           </Button>
           <p className="mt-4 text-center text-sm text-snow/80">{site.tagline}</p>

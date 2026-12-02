@@ -2,10 +2,15 @@ import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import Section from "@/components/Section";
 import SectionHeading from "@/components/SectionHeading";
-import ResponsiveTable from "@/components/ResponsiveTable";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, MapPin } from "lucide-react";
 import FeatureTile from "@/components/FeatureTile";
+import Icon from "@/components/Icon";
 import PartnerCtaBand from "@/components/PartnerCtaBand";
-import { about } from "@/lib/site-data";
+import { about, aboutAudiences, aboutExplore, heroSlides } from "@/lib/site-data";
+
+const photo = heroSlides.find((s) => s.src.includes("couple")) ?? heroSlides[0];
 
 export const metadata: Metadata = {
   title: about.meta.title,
@@ -28,9 +33,21 @@ export default function AboutPage() {
       </Section>
 
       <Section tone="tint">
-        <SectionHeading title={about.whyTitle} intro={about.whyIntro} />
-        <div className="mt-10">
-          <ResponsiveTable headers={about.barrierHeaders} rows={about.barrierRows} caption="Barriers and how MAMREX HUB responds" />
+        <SectionHeading eyebrow="Who we serve" title="Built for the people who build the future" />
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {aboutAudiences.map((a) => (
+            <div
+              key={a.title}
+              className="group relative h-full overflow-hidden rounded-tile border border-black/10 bg-white p-7 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
+            >
+              <span className="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-accent/10 transition-transform duration-500 group-hover:scale-150" aria-hidden="true" />
+              <span className="relative flex h-12 w-12 items-center justify-center rounded-card bg-navy text-snow transition-colors duration-300 group-hover:bg-accent group-hover:text-navy">
+                <Icon name={a.icon} />
+              </span>
+              <h3 className="relative mt-6 text-2xl font-semibold text-brand">{a.title}</h3>
+              <p className="relative mt-2 leading-relaxed text-black/70">{a.text}</p>
+            </div>
+          ))}
         </div>
       </Section>
 
@@ -44,16 +61,18 @@ export default function AboutPage() {
               ))}
             </div>
           </div>
-          <div>
-            <h2 className="font-heading text-4xl font-semibold text-brand">{about.glanceTitle}</h2>
-            <dl className="mt-6 divide-y divide-black/10 rounded-tile border border-black/10">
-              {about.glance.map(([k, v]) => (
-                <div key={k} className="grid gap-1 p-4 sm:grid-cols-3 sm:gap-4">
-                  <dt className="text-sm font-semibold uppercase tracking-wider text-brand">{k}</dt>
-                  <dd className="text-black/80 sm:col-span-2">{v}</dd>
-                </div>
-              ))}
-            </dl>
+          <div className="relative mx-auto w-full max-w-md lg:max-w-none">
+            <div className="absolute -bottom-4 -right-4 h-full w-full rounded-tile border-2 border-accent" aria-hidden="true" />
+            <div className="relative aspect-[4/5] overflow-hidden rounded-tile shadow-lift">
+              <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 40vw, 90vw" className="object-cover" style={{ objectPosition: photo.pos }} />
+              <div className="absolute inset-0 bg-gradient-to-t from-navy/80 via-transparent to-transparent" aria-hidden="true" />
+              <div className="absolute inset-x-5 bottom-5 rounded-card bg-navy/85 p-4 text-snow backdrop-blur">
+                <p className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-accent">
+                  <MapPin className="h-4 w-4" aria-hidden="true" /> Maiduguri, Borno State
+                </p>
+                <p className="mt-1 font-heading text-2xl">Serving Nigeria, expanding across Africa</p>
+              </div>
+            </div>
           </div>
         </div>
       </Section>
@@ -82,17 +101,26 @@ export default function AboutPage() {
       </Section>
 
       <Section tone="tint">
-        <SectionHeading title={about.philosophyTitle} intro={about.philosophyIntro} />
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
-          {about.philosophyParts.map((p) => (
-            <div key={p.symbol} className="rounded-tile border border-black/10 bg-white p-8">
-              <p className="font-heading text-5xl font-semibold text-brand">{p.symbol}</p>
-              <p className="mt-3 text-lg leading-relaxed text-black/80">{p.text}</p>
-            </div>
+        <SectionHeading eyebrow="Explore" title="Get to know MAMREX HUB" />
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {aboutExplore.map((x) => (
+            <Link
+              key={x.href}
+              href={x.href}
+              className="group flex h-full flex-col rounded-tile bg-navy p-7 text-snow shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
+            >
+              <span className="flex h-12 w-12 items-center justify-center rounded-card bg-accent text-navy">
+                <Icon name={x.icon} />
+              </span>
+              <h3 className="mt-6 text-2xl font-semibold text-snow">{x.title}</h3>
+              <p className="mt-2 flex-1 leading-relaxed text-snow/80">{x.text}</p>
+              <span className="mt-5 inline-flex items-center gap-2 font-semibold text-accent">
+                {x.cta}
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              </span>
+            </Link>
           ))}
         </div>
-        <p className="mt-8 max-w-3xl text-lg leading-relaxed text-black/80">{about.philosophyBody}</p>
-        <p className="mt-6 font-heading text-4xl font-semibold text-brand">Build on Strength.</p>
       </Section>
 
       <PartnerCtaBand />
