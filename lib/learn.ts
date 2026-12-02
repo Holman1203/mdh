@@ -80,6 +80,9 @@ export async function signUp(name: string, email: string, password: string): Pro
       options: { data: { full_name: name }, emailRedirectTo: `${window.location.origin}/learn/welcome/` },
     });
     if (error) return { user: null, error: error.message };
+    // Supabase answers "success" but sends no email when the address is already registered: say so plainly.
+    if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0)
+      return { user: null, error: "An account with this email already exists. Please sign in instead, or use a different email." };
     if (!data.session) return { user: null, needsConfirm: true };
     return { user: data.user ? toLearner(data.user) : null };
   }
