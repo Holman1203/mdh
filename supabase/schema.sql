@@ -82,3 +82,16 @@ revoke all on function public.admin_enrolments() from public, anon;
 grant execute on function public.is_admin() to authenticated;
 grant execute on function public.admin_learners() to authenticated;
 grant execute on function public.admin_enrolments() to authenticated;
+
+-- ───────── Learner details (completed after the email is confirmed) ─────────
+create table if not exists public.profiles (
+  user_id uuid primary key references auth.users (id) on delete cascade,
+  full_name text not null, phone text, state text, city text, gender text, age_range text, status text,
+  interests text[] not null default '{}', heard_from text, consent boolean not null default false,
+  completed_at timestamptz not null default now(), updated_at timestamptz not null default now()
+);
+alter table public.profiles enable row level security;
+create policy "own profile read" on public.profiles for select using (auth.uid() = user_id);
+create policy "own profile add" on public.profiles for insert with check (auth.uid() = user_id);
+create policy "own profile edit" on public.profiles for update using (auth.uid() = user_id) with check (auth.uid() = user_id);
+-- admin_learners() is extended to return email_confirmed, profile_complete, phone, state, status and interests.

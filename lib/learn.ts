@@ -9,7 +9,19 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 export type Learner = { id: string; email: string; name: string };
 export type Enrolment = { course: string; at: string };
 export type LessonResult = { course: string; lesson: string; score: number; total: number; at: string };
-export type AuthResult = { user: Learner | null; error?: string; needsConfirm?: boolean };
+export type AuthResult = { user: Learner | null; error?: string; needsConfirm?: boolean; unconfirmed?: boolean };
+export type Profile = {
+  full_name: string;
+  phone: string;
+  state: string;
+  city: string;
+  gender: string;
+  age_range: string;
+  status: string;
+  interests: string[];
+  heard_from: string;
+  consent: boolean;
+};
 
 const URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -65,7 +77,7 @@ export async function signUp(name: string, email: string, password: string): Pro
     const { data, error } = await c.auth.signUp({
       email,
       password,
-      options: { data: { full_name: name }, emailRedirectTo: `${window.location.origin}/learn/dashboard/` },
+      options: { data: { full_name: name }, emailRedirectTo: `${window.location.origin}/learn/welcome/` },
     });
     if (error) return { user: null, error: error.message };
     if (!data.session) return { user: null, needsConfirm: true };
@@ -84,7 +96,11 @@ export async function signIn(email: string, password: string): Promise<AuthResul
   const c = client();
   if (c) {
     const { data, error } = await c.auth.signInWithPassword({ email, password });
-    if (error) return { user: null, error: error.message };
+    if (error) {
+      if (/not confirmed/i.test(error.message))
+        return { user: null, unconfirmed: true, error: "Please confirm your email first. Open the link we sent you, or send a new one below." };
+      return { user: null, error: error.message };
+    }
     return { user: toLearner(data.user) };
   }
   const user = read<Learner[]>(LS_USERS, []).find((u) => u.email.toLowerCase() === email.toLowerCase());
@@ -174,6 +190,12 @@ export type AdminLearner = {
   full_name: string;
   registered_at: string;
   last_sign_in: string | null;
+  email_confirmed: boolean;
+  profile_complete: boolean;
+  phone: string | null;
+  state: string | null;
+  status: string | null;
+  interests: string[] | null;
   courses_enrolled: number;
   lessons_completed: number;
 };
@@ -204,4 +226,67 @@ export async function fetchAdminData(): Promise<{ learners: AdminLearner[]; enro
     learners: ((l.data ?? []) as AdminLearner[]).map((r) => ({ ...r, courses_enrolled: num(r.courses_enrolled), lessons_completed: num(r.lessons_completed) })),
     enrolments: ((e.data ?? []) as AdminEnrolment[]).map((r) => ({ ...r, lessons_done: num(r.lessons_done) })),
   };
+}
+
+
+/* ───────────── email confirmation and learner profile ───────────── */
+/** Sends the sign-up confirmation email again. */
+export async function resendConfirmation(email: string): Promise<{ error?: string }> {
+  const c = client();
+  if (!c) return {};
+  const { error } = await c.auth.resend({
+    type: "signup",
+    email,
+    options: { emailRedirectTo: `${window.location.origin}/learn/welcome/` },
+  });
+  return error ? { error: error.message } : {};
+}
+
+/** Calls back whenever the signed-in learner changes (for example after the confirmation link is opened). */
+export function onLearnerChange(cb: (u: Learner | null) => void): () => void {
+  const c = client();
+  if (!c) return () => undefined;
+  const { data } = c.auth.onAuthStateChange((_event, session) => cb(session?.user ? toLearner(session.user) : null));
+  return () => data.subscription.unsubscribe();
+}
+
+const lsProfileKey = (id: string) => `mdh-learn-profile-${id}`;
+
+export async function getProfile(userId: string): Promise<Profile | null> {
+  const c = client();
+  if (c) {
+    const { data } = await c
+      .from("profiles")
+      .select("full_name, phone, state, city, gender, age_range, status, interests, heard_from, consent")
+      .eq("user_id", userId)
+      .maybeSingle();
+    if (!data) return null;
+    return {
+      full_name: data.full_name ?? "",
+      phone: data.phone ?? "",
+      state: data.state ?? "",
+      city: data.city ?? "",
+      gender: data.gender ?? "",
+      age_range: data.age_range ?? "",
+      status: data.status ?? "",
+      interests: data.interests ?? [],
+      heard_from: data.heard_from ?? "",
+      consent: !!data.consent,
+    };
+  }
+  return read<Profile | null>(lsProfileKey(userId), null);
+}
+
+export async function saveProfile(userId: string, p: Profile): Promise<{ error?: string }> {
+  const c = client();
+  if (c) {
+    const { error } = await c
+      .from("profiles")
+      .upsert({ user_id: userId, ...p, updated_at: new Date().toISOString() }, { onConflict: "user_id" });
+    if (error) return { error: error.message };
+    await c.auth.updateUser({ data: { full_name: p.full_name } });
+    return {};
+  }
+  write(lsProfileKey(userId), p);
+  return {};
 }

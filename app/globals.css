@@ -116,4 +116,8 @@
   main .text-center td {
     text-align: center;
   }
+  /* checklists inside a centred card read better aligned to the edge */
+  main .text-center ul li {
+    text-align: justify;
+  }
 }

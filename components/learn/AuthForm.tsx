@@ -4,6 +4,9 @@ import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { AlertCircle, CheckCircle2 } from "lucide-react";
 import { useLearn } from "./LearnProvider";
+import { resendConfirmation } from "@/lib/learn";
+
+export const PENDING_EMAIL_KEY = "mdh-learn-pending-email";
 
 const field =
   "mt-2 min-h-[48px] w-full rounded-card border border-black/30 bg-white px-4 py-3 text-black placeholder:text-black/60 transition-colors focus:border-brand";
@@ -20,15 +23,30 @@ function safeNext(): string {
 }
 
 export default function AuthForm({ mode }: { mode: "register" | "sign-in" }) {
-  const { ready, user, signIn, signUp, preview } = useLearn();
+  const { ready, user, profileComplete, signIn, signUp, preview } = useLearn();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [unconfirmedEmail, setUnconfirmedEmail] = useState("");
   const register = mode === "register";
 
   useEffect(() => {
-    if (ready && user) window.location.assign(safeNext());
-  }, [ready, user]);
+    if (!ready || !user) return;
+    const next = safeNext();
+    // new learners finish their registration details first
+    window.location.assign(profileComplete ? next : `/learn/welcome/?next=${encodeURIComponent(next)}`);
+  }, [ready, user, profileComplete]);
+
+  async function resend() {
+    setBusy(true);
+    const r = await resendConfirmation(unconfirmedEmail);
+    setBusy(false);
+    if (r.error) setError(r.error);
+    else {
+      setError("");
+      setNotice("A new confirmation link is on its way. Check your inbox and spam folder.");
+    }
+  }
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -45,8 +63,16 @@ export default function AuthForm({ mode }: { mode: "register" | "sign-in" }) {
     setBusy(true);
     const r = register ? await signUp(name, email, password) : await signIn(email, password);
     setBusy(false);
+    if (r.unconfirmed) setUnconfirmedEmail(email);
     if (r.error) return setError(r.error);
-    if (r.needsConfirm) return setNotice("Almost there. We sent a confirmation link to your email. Open it, then sign in.");
+    if (r.needsConfirm) {
+      try {
+        window.sessionStorage.setItem(PENDING_EMAIL_KEY, email); // kept out of the URL on purpose
+      } catch {
+        /* ignore */
+      }
+      window.location.assign("/learn/check-email/");
+    }
   }
 
   return (
@@ -94,6 +120,16 @@ export default function AuthForm({ mode }: { mode: "register" | "sign-in" }) {
             <p className="flex items-start gap-2 rounded-card border border-black/30 p-3 text-sm font-medium">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /> {error}
             </p>
+          )}
+          {unconfirmedEmail && (
+            <button
+              type="button"
+              onClick={resend}
+              disabled={busy}
+              className="mt-3 inline-flex min-h-[44px] items-center rounded-card border-2 border-brand px-4 font-semibold text-brand hover:bg-brand/10 disabled:opacity-60"
+            >
+              Send the confirmation email again
+            </button>
           )}
           {notice && (
             <p className="flex items-start gap-2 rounded-card border border-brand bg-brand/5 p-3 text-sm font-medium text-brand">

@@ -174,8 +174,21 @@ export default function AdminView() {
               className={csvBtn}
               onClick={() =>
                 download("mamrex-learners.csv", [
-                  ["Name", "Email", "Registered", "Last sign-in", "Courses enrolled", "Lessons completed"],
-                  ...learners.map((l) => [l.full_name, l.email, fmt(l.registered_at), fmt(l.last_sign_in), l.courses_enrolled, l.lessons_completed]),
+                  ["Name", "Email", "Email verified", "Registration complete", "Phone", "State", "Current status", "Interests", "Registered", "Last sign-in", "Courses enrolled", "Lessons completed"],
+                  ...learners.map((l) => [
+                    l.full_name,
+                    l.email,
+                    l.email_confirmed ? "Yes" : "No",
+                    l.profile_complete ? "Yes" : "No",
+                    l.phone ?? "",
+                    l.state ?? "",
+                    l.status ?? "",
+                    (l.interests ?? []).join("; "),
+                    fmt(l.registered_at),
+                    fmt(l.last_sign_in),
+                    l.courses_enrolled,
+                    l.lessons_completed,
+                  ]),
                 ])
               }
             >
@@ -205,11 +218,13 @@ export default function AdminView() {
         </div>
 
         <div className="mt-4 overflow-x-auto rounded-tile border border-black/10 bg-white shadow-soft">
-          <table className="w-full min-w-[720px] text-left">
+          <table className="w-full min-w-[900px] text-left">
             <thead className="bg-accent/[0.12] text-sm uppercase tracking-wider text-brand">
               <tr>
                 <th className="p-3">Name</th>
                 <th className="p-3">Email</th>
+                <th className="p-3">Status</th>
+                <th className="p-3">State</th>
                 <th className="p-3">Registered</th>
                 <th className="p-3">Courses</th>
                 <th className="p-3">Lessons done</th>
@@ -220,6 +235,10 @@ export default function AdminView() {
                 <tr key={l.user_id} className="border-t border-black/10">
                   <td className="p-3 font-semibold">{l.full_name || "—"}</td>
                   <td className="break-all p-3">{l.email}</td>
+                  <td className="p-3 text-sm">
+                    {!l.email_confirmed ? "Awaiting email" : l.profile_complete ? "Complete" : "Details pending"}
+                  </td>
+                  <td className="p-3">{l.state || "—"}</td>
                   <td className="p-3">{fmt(l.registered_at)}</td>
                   <td className="p-3">{l.courses_enrolled}</td>
                   <td className="p-3">{l.lessons_completed}</td>
@@ -227,7 +246,7 @@ export default function AdminView() {
               ))}
               {!shown.length && (
                 <tr>
-                  <td colSpan={5} className="p-6 text-center text-black/70">
+                  <td colSpan={7} className="p-6 text-center text-black/70">
                     {learners.length ? "No learners match your search." : "No one has registered yet."}
                   </td>
                 </tr>
