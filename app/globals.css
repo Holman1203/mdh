@@ -96,3 +96,24 @@
   body, main, section { background: #fff !important; padding: 0 !important; }
   .certificate { -webkit-print-color-adjust: exact; print-color-adjust: exact; break-inside: avoid; }
 }
+
+/* Body text is justified site-wide for a clean, even edge. Hyphenation keeps the spacing tidy on small screens.
+   Anything inside a centred block stays centred. */
+@layer base {
+  main p,
+  main li,
+  main dd,
+  main td {
+    text-align: justify;
+    text-justify: inter-word;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    hyphenate-limit-chars: 6 3 2;
+  }
+  main .text-center p,
+  main .text-center li,
+  main .text-center dd,
+  main .text-center td {
+    text-align: center;
+  }
+}
