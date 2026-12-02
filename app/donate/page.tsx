@@ -25,7 +25,7 @@ export default function DonatePage() {
 
   return (
     <>
-      <PageHero {...donate.hero} />
+      <PageHero {...donate.hero} image="donate" />
 
       {/* WAYS TO GIVE */}
       <Section>

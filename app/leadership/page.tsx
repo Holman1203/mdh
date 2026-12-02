@@ -18,7 +18,7 @@ export default function LeadershipPage() {
   const f = leadership.founder;
   return (
     <>
-      <PageHero {...leadership.hero} />
+      <PageHero {...leadership.hero} image="leadership" />
 
       <Section>
         <div className="grid items-start gap-10 lg:grid-cols-3">

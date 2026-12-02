@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function RoadmapPage() {
   return (
     <>
-      <PageHero {...roadmap.hero} />
+      <PageHero {...roadmap.hero} image="roadmap" />
 
       <Section>
         <ol className="relative mx-auto max-w-4xl">

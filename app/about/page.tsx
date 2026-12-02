@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <PageHero {...about.hero} />
+      <PageHero {...about.hero} image="about" />
 
       <Section>
         <SectionHeading title={about.summaryTitle} />

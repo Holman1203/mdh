@@ -68,3 +68,8 @@ Swap in real photos of your own hub when you have them.
   4. Authentication -> URL Configuration: set Site URL to your live address and add `https://YOUR-DOMAIN/learn/**` as a redirect URL.
   5. See who registered and their progress in Supabase -> Table Editor -> `learner_report`.
 - Without the two keys the platform runs in **preview mode** (data saved only in the visitor's browser) and shows a notice.
+
+### Page header photos
+Each inner page header uses a free Unsplash photo (Unsplash License), set in `components/PageHero.tsx`:
+about `bD3DiLuuOPM`, services `J-IBERCeDTY`, partner `n95VMLxqM2I`, leadership `wW-2WGAPoDA`, contact `P67JZsh6wr0`, learn `GhRO_RkDPlc`
+(see https://unsplash.com/photos/ID). Roadmap, donate and other pages reuse photos from `public/hero/`.

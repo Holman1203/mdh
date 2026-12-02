@@ -37,7 +37,7 @@ export default function ContactPage() {
 
   return (
     <>
-      <PageHero {...contact.hero} />
+      <PageHero {...contact.hero} image="contact" />
 
       <Section>
         <div className="grid gap-12 lg:grid-cols-2">

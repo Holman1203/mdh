@@ -18,7 +18,7 @@ export default function ServicesPage() {
   const l = services.labels;
   return (
     <>
-      <PageHero {...services.hero} />
+      <PageHero {...services.hero} image="services" />
 
       {pillars.map((p, i) => (
         <Section key={p.id} id={p.id} tone={i % 2 === 0 ? "white" : "tint"}>

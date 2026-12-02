@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function PartnerPage() {
   return (
     <>
-      <PageHero {...partner.hero}>
+      <PageHero {...partner.hero} image="partner">
         <Button href="/contact/">Contact Us</Button>
         <Button href={site.profilePdf} variant="light">
           <Download className="h-5 w-5" aria-hidden="true" />

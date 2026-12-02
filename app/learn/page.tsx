@@ -25,6 +25,7 @@ export default function LearnPage() {
   return (
     <>
       <PageHero
+        image="learn"
         eyebrow="Mamrex Learn"
         title="Learn new skills, free and at your own pace"
         intro="Practical online courses built around our six pillars, starting with AI. Register once, enrol in a course and learn on your phone or laptop whenever it suits you."
