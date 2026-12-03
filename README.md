@@ -73,3 +73,18 @@ Swap in real photos of your own hub when you have them.
 Each inner page header uses a free Unsplash photo (Unsplash License), set in `components/PageHero.tsx`:
 about `bD3DiLuuOPM`, services `J-IBERCeDTY`, partner `n95VMLxqM2I`, leadership `wW-2WGAPoDA`, contact `P67JZsh6wr0`, learn `GhRO_RkDPlc`
 (see https://unsplash.com/photos/ID). Roadmap, donate and other pages reuse photos from `public/hero/`.
+
+## Learner emails (confirmation links)
+
+Supabase's built-in email sender only allows a few emails per hour. For real use, send through Resend (free: 3,000 emails a month):
+
+1. Create a free account at https://resend.com and add the domain `mamrexng.com.ng` (Domains -> Add domain).
+2. Resend shows DNS records (an MX and TXT record on `send.mamrexng.com.ng`, and a DKIM TXT record `resend._domainkey`).
+   Add them in **WhoGoHost** (the domain's DNS host): client area -> Domains -> mamrexng.com.ng -> DNS Management. Wait until Resend shows "Verified".
+3. Resend -> API Keys -> create a key with "Sending access".
+4. Supabase -> mamrex-learn -> Authentication -> Emails -> SMTP Settings -> enable custom SMTP:
+   host `smtp.resend.com`, port `465`, username `resend`, password = the API key,
+   sender email `no-reply@mamrexng.com.ng`, sender name `Mamrex Learn`.
+5. Supabase -> Authentication -> Rate Limits: raise "emails sent per hour" (for example to 100).
+6. Supabase -> Authentication -> Emails -> Templates -> Confirm signup: subject
+   `Confirm your email to start learning with Mamrex Learn`, body = `supabase/email-templates/confirm-signup.html`.
