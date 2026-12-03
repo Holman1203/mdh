@@ -50,7 +50,7 @@ export function useLearn(): Ctx {
 }
 
 /** Pages a signed-in learner may see before finishing their registration details. */
-const OPEN_PATHS = ["/learn/welcome", "/learn/sign-in", "/learn/register", "/learn/check-email", "/learn/admin"];
+const OPEN_PATHS = ["/learn/welcome", "/learn/sign-in", "/learn/register", "/learn/check-email", "/learn/admin", "/learn/forgot-password", "/learn/reset-password"];
 
 export default function LearnProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();

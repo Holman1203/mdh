@@ -105,6 +105,11 @@ export default function AuthForm({ mode }: { mode: "register" | "sign-in" }) {
             className={field}
           />
           {register && <p className="mt-1 text-sm text-black/70">At least 8 characters.</p>}
+          {!register && (
+            <p className="mt-2 text-right text-sm">
+              <Link href="/learn/forgot-password/" className="font-semibold text-brand underline">Forgot password?</Link>
+            </p>
+          )}
         </div>
 
         <button

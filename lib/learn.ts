@@ -127,7 +127,15 @@ export async function signOut(): Promise<void> {
 export async function sendPasswordReset(email: string): Promise<{ error?: string }> {
   const c = client();
   if (!c) return { error: "Password reset is available once the platform is connected." };
-  const { error } = await c.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/learn/sign-in/` });
+  const { error } = await c.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/learn/reset-password/` });
+  return error ? { error: error.message } : {};
+}
+
+/** Sets a new password for the signed-in learner (used after opening the reset link). */
+export async function updatePassword(password: string): Promise<{ error?: string }> {
+  const c = client();
+  if (!c) return { error: "Password reset is available once the platform is connected." };
+  const { error } = await c.auth.updateUser({ password });
   return error ? { error: error.message } : {};
 }
 

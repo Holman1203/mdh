@@ -88,3 +88,4 @@ Supabase's built-in email sender only allows a few emails per hour. For real use
 5. Supabase -> Authentication -> Rate Limits: raise "emails sent per hour" (for example to 100).
 6. Supabase -> Authentication -> Emails -> Templates -> Confirm signup: subject
    `Confirm your email to start learning with Mamrex Learn`, body = `supabase/email-templates/confirm-signup.html`.
+7. Same place -> Reset password template: subject `Reset your Mamrex Learn password`, body = `supabase/email-templates/reset-password.html`.
