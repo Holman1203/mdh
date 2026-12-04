@@ -42,6 +42,7 @@ export default function DashboardView() {
   return (
     <>
       <PageHero eyebrow="My learning" title={`Welcome, ${user.name.split(" ")[0]}`} intro="Pick up where you stopped, or start another free course.">
+        <Button href="/learn/profile/">My profile</Button>
         <button
           type="button"
           onClick={() => signOut().then(() => window.location.assign("/learn/"))}

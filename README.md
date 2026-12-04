@@ -89,3 +89,12 @@ Supabase's built-in email sender only allows a few emails per hour. For real use
 6. Supabase -> Authentication -> Emails -> Templates -> Confirm signup: subject
    `Confirm your email to start learning with Mamrex Learn`, body = `supabase/email-templates/confirm-signup.html`.
 7. Same place -> Reset password template: subject `Reset your Mamrex Learn password`, body = `supabase/email-templates/reset-password.html`.
+
+### New-learner email to mamrexhub@gmail.com
+When a learner completes their registration, the Supabase Edge Function `notify-registration` emails their details to
+mamrexhub@gmail.com (database trigger `on_profile_completed` on `public.profiles`). One-time setup:
+Supabase -> mamrex-learn -> Edge Functions -> Secrets -> add `RESEND_API_KEY` = your Resend API key.
+To change the address, edit `NOTIFY_TO` in the function and redeploy.
+
+### Learner accounts
+Each learner has a profile page at `/learn/profile/` to update their details, change their password and see their courses.

@@ -95,3 +95,8 @@ create policy "own profile read" on public.profiles for select using (auth.uid()
 create policy "own profile add" on public.profiles for insert with check (auth.uid() = user_id);
 create policy "own profile edit" on public.profiles for update using (auth.uid() = user_id) with check (auth.uid() = user_id);
 -- admin_learners() is extended to return email_confirmed, profile_complete, phone, state, status and interests.
+
+-- ───────── New-learner notification (see README) ─────────
+-- create extension if not exists pg_net with schema extensions;
+-- alter table public.profiles add column if not exists notified_at timestamptz;
+-- trigger on_profile_completed (after insert on public.profiles) calls the notify-registration Edge Function via net.http_post.
