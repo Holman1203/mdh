@@ -60,21 +60,32 @@ export default function LearnProvider({ children }: { children: ReactNode }) {
   const [enrolments, setEnrolments] = useState<Enrolment[]>([]);
   const [results, setResults] = useState<LessonResult[]>([]);
   const currentId = useRef<string | null>(null);
+  const loading = useRef<Promise<void>>(Promise.resolve());
 
-  const hydrate = useCallback(async (u: Learner | null) => {
-    if (u && currentId.current === u.id) return; // already loaded
+  /**
+   * Loads the learner's data. If the same learner is already loading (sign-in and the session listener often fire
+   * together), wait for that load instead of returning early: otherwise the page could decide "no profile yet"
+   * before the saved profile arrives, and bounce between the dashboard and the registration page.
+   */
+  const hydrate = useCallback((u: Learner | null): Promise<void> => {
+    if (u && currentId.current === u.id) return loading.current;
     currentId.current = u?.id ?? null;
-    setUser(u);
-    if (u) {
-      const [d, p] = await Promise.all([loadLearnerData(u.id), getProfile(u.id)]);
-      setEnrolments(d.enrolments);
-      setResults(d.results);
-      setProfile(p);
-    } else {
-      setEnrolments([]);
-      setResults([]);
-      setProfile(null);
-    }
+    loading.current = (async () => {
+      if (u) {
+        const [d, p] = await Promise.all([loadLearnerData(u.id), getProfile(u.id)]);
+        if (currentId.current !== u.id) return; // a newer sign-in/out happened meanwhile
+        setProfile(p);
+        setEnrolments(d.enrolments);
+        setResults(d.results);
+        setUser(u);
+      } else {
+        setUser(null);
+        setEnrolments([]);
+        setResults([]);
+        setProfile(null);
+      }
+    })();
+    return loading.current;
   }, []);
 
   useEffect(() => {
