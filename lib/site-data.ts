@@ -28,7 +28,9 @@ export const site = {
   },
   mapEmbed:
     "https://www.google.com/maps?q=24+Police+Road,+Old+Airport,+Maiduguri,+Borno+State,+Nigeria&output=embed",
-  profilePdf: "/mamrex-corporate-profile.pdf",
+  // Corporate profile download: hidden while empty. When the PDF is ready, save it as public/mamrex-corporate-profile.pdf
+  // and set this back to "/mamrex-corporate-profile.pdf" to show the download buttons again.
+  profilePdf: "",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.example.com",
 };
 

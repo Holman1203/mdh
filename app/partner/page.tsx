@@ -19,10 +19,12 @@ export default function PartnerPage() {
     <>
       <PageHero {...partner.hero} image="partner">
         <Button href="/contact/">Contact Us</Button>
-        <Button href={site.profilePdf} variant="light">
-          <Download className="h-5 w-5" aria-hidden="true" />
-          Download Corporate Profile (PDF)
-        </Button>
+        {site.profilePdf && (
+          <Button href={site.profilePdf} variant="light">
+            <Download className="h-5 w-5" aria-hidden="true" />
+            Download Corporate Profile (PDF)
+          </Button>
+        )}
       </PageHero>
 
       <Section>

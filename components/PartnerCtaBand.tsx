@@ -18,10 +18,12 @@ export default function PartnerCtaBand() {
             <Button href="/partner/" variant="navy">
               Partner With Us
             </Button>
-            <Button href={site.profilePdf} variant="navyOutline">
-              <Download className="h-5 w-5" aria-hidden="true" />
-              Download Corporate Profile (PDF)
-            </Button>
+            {site.profilePdf && (
+              <Button href={site.profilePdf} variant="navyOutline">
+                <Download className="h-5 w-5" aria-hidden="true" />
+                Download Corporate Profile (PDF)
+              </Button>
+            )}
           </div>
         </div>
       </div>
