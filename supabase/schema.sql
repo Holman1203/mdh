@@ -100,3 +100,8 @@ create policy "own profile edit" on public.profiles for update using (auth.uid()
 -- create extension if not exists pg_net with schema extensions;
 -- alter table public.profiles add column if not exists notified_at timestamptz;
 -- trigger on_profile_completed (after insert on public.profiles) calls the notify-registration Edge Function via net.http_post.
+
+-- ───────── Certificates with public verification (applied as migration "certificates") ─────────
+-- course_catalog (slug, title, lessons), certificates (code MDH-XXXX-XXXX, user_id, course, full_name, issued_at),
+-- issue_certificate(p_course) for signed-in learners who completed every lesson, verify_certificate(p_code) for anyone.
+-- When you add a course or lessons, update course_catalog too.

@@ -301,3 +301,47 @@ export async function saveProfile(userId: string, p: Profile): Promise<{ error?:
   write(lsProfileKey(userId), p);
   return {};
 }
+
+/* ───────────── certificates ───────────── */
+export type Certificate = { code: string; full_name: string; issued_at: string; course_title?: string };
+const LS_CERTS = "mdh-learn-certs";
+
+/** Issues (or returns the existing) certificate for a completed course. The server checks every lesson is done. */
+export async function issueCertificate(
+  course: string,
+  fallback: { userId: string; name: string; courseTitle: string }
+): Promise<{ cert?: Certificate; error?: string }> {
+  const c = client();
+  if (c) {
+    const { data, error } = await c.rpc("issue_certificate", { p_course: course });
+    if (error) return { error: error.message };
+    const row = (Array.isArray(data) ? data[0] : data) as Certificate | undefined;
+    return row ? { cert: row } : { error: "Could not issue the certificate." };
+  }
+  // preview mode: a local code so the design can be checked
+  const all = read<Record<string, Certificate & { key: string }>>(LS_CERTS, {});
+  const key = `${fallback.userId}:${course}`;
+  const found = Object.values(all).find((x) => x.key === key);
+  if (found) return { cert: found };
+  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let s = "";
+  for (let i = 0; i < 8; i++) s += alphabet[Math.floor(Math.random() * alphabet.length)];
+  const cert = { key, code: `MDH-${s.slice(0, 4)}-${s.slice(4)}`, full_name: fallback.name, issued_at: new Date().toISOString(), course_title: fallback.courseTitle };
+  all[cert.code] = cert;
+  write(LS_CERTS, all);
+  return { cert };
+}
+
+/** Public check of a certificate code. Returns only the name, course and date. */
+export async function verifyCertificate(code: string): Promise<{ cert?: Certificate; error?: string }> {
+  const clean = code.trim().toUpperCase();
+  const c = client();
+  if (c) {
+    const { data, error } = await c.rpc("verify_certificate", { p_code: clean });
+    if (error) return { error: error.message };
+    const row = (Array.isArray(data) ? data[0] : data) as Certificate | undefined;
+    return row ? { cert: row } : {};
+  }
+  const hit = read<Record<string, Certificate>>(LS_CERTS, {})[clean];
+  return hit ? { cert: hit } : {};
+}
