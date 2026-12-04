@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import FloatingActions from "@/components/FloatingActions";
+import AuthLinkRedirect from "@/components/AuthLinkRedirect";
 import { site } from "@/lib/site-data";
 
 /** Headings: Cormorant Garamond (elegant serif, with italic for accent words). Body, buttons and subtitles: DM Sans (clean modern sans). */
@@ -62,6 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <Footer />
         <FloatingActions />
+        <AuthLinkRedirect />
         <JsonLd />
       </body>
     </html>
