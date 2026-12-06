@@ -15,7 +15,7 @@ export const site = {
   rc: "RC 9921354",
   cacStatus: "Active",
   incorporated: "8 October 2026",
-  email: "mamrexhub@gmail.com",
+  email: "info@mamrexng.com.ng",
   phone: "+234 813 072 8581",
   phoneHref: "+2348130728581",
   whatsappHref: "https://wa.me/2348130728581",

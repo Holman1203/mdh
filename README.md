@@ -25,7 +25,7 @@ Deliberately **not** published: TIN, stamp duty certificate number, share capita
 
 ## Set up the contact form (Web3Forms)
 
-1. Go to <https://web3forms.com>, enter `mamrexhub@gmail.com` and copy the free access key they email you.
+1. Go to <https://web3forms.com>, enter `info@mamrexng.com.ng` and copy the free access key they email you.
 2. Locally: put it in `.env.local` as `NEXT_PUBLIC_WEB3FORMS_KEY=your-key`.
 3. On Vercel: Project → Settings → Environment Variables → add `NEXT_PUBLIC_WEB3FORMS_KEY` with the same value (and redeploy).
 
