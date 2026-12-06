@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Mail, MapPin, MessageCircle, Phone, User } from "lucide-react";
+import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import Section from "@/components/Section";
 import ContactForm from "@/components/ContactForm";
@@ -13,7 +13,6 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   const rows = [
-    { icon: User, label: "Contact person", node: contact.contactPerson },
     { icon: MapPin, label: "Address", node: site.address.full },
     {
       icon: Mail,
